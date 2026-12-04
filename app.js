@@ -46,6 +46,20 @@
     });
   }
 
+  // live interactive demo switcher (#demos)
+  var dcardsWrap=document.getElementById('demoCards'),dframe=document.getElementById('demoFrame');
+  if(dcardsWrap&&dframe){
+    var dbtns=[].slice.call(dcardsWrap.querySelectorAll('.demo-card'));
+    dbtns.forEach(function(btn){
+      btn.addEventListener('click',function(e){
+        if(e.target.closest('.demo-open'))return;
+        var src=btn.getAttribute('data-src');
+        if(src&&dframe.getAttribute('src')!==src)dframe.setAttribute('src',src);
+        dbtns.forEach(function(b){b.classList.toggle('active',b===btn)});
+      });
+    });
+  }
+
   // client videos: muted loops that play only while on screen
   var vids=[].slice.call(document.querySelectorAll('video'));
   if(reduce){vids.forEach(function(v){v.removeAttribute('autoplay');v.controls=true})}
