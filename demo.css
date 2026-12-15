@@ -8,7 +8,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'Public Sans',s
 .pill-btn{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font:600 13px/1 'Public Sans',sans-serif;cursor:pointer;text-decoration:none}
 .pill-btn.gold{background:var(--gold);color:#090D16;border-color:var(--gold)}
 
-.demo-switch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 0 4px}
+.demo-switch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px 0 4px}
 .demo-switch a{text-align:center;text-decoration:none;font:600 12px/1 'Public Sans',sans-serif;padding:8px 6px;border-radius:8px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
 .demo-switch a.on{background:rgba(45,212,191,.16);color:var(--mint);border-color:var(--mint)}
 

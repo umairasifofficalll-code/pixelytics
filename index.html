@@ -104,7 +104,10 @@
         </div>
         <div class="wa-foot">
           <div class="tags"><span>POS &amp; Shopify Sync</span><span>10 PM Net Profit Alert</span><span>Multi-Branch</span></div>
-          <a class="link" href="#contact">Get this for your business <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
+          <div class="wa-actions">
+            <a class="link" href="demo-dashboard.html" data-demo-jump="demo-dashboard.html">Try Live Dashboard Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
+            <a class="link" href="#contact">Get this for your business <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 19L19 5M8 5h11v11"/></svg></a>
+          </div>
         </div>
       </div>
     </div>
@@ -126,30 +129,49 @@
         <div class="card-video"><video controls playsinline preload="metadata" poster="media/pixelytics-wa-bot-en-poster.jpg" aria-label="WhatsApp AI Sales Bots demo video"><source src="media/pixelytics-wa-bot-en.mp4" type="video/mp4"></video></div>
         <h3>WhatsApp AI Sales Bots</h3>
         <p>Replies in English, Urdu &amp; Roman Urdu, understands voice notes, and logs orders.</p>
+        <div class="tags">
+          <a class="link" href="demo-whatsapp.html#store" data-demo-jump="demo-whatsapp.html#store">Store Bot</a>
+          <a class="link" href="demo-whatsapp.html#food" data-demo-jump="demo-whatsapp.html#food">Restaurant</a>
+          <a class="link" href="demo-whatsapp.html#prop" data-demo-jump="demo-whatsapp.html#prop">Real Estate</a>
+        </div>
         <p class="card-meta">D2C brands · Boutiques · Restaurants</p>
       </article>
       <article class="card rv" style="--d:160ms">
         <div class="card-video"><video controls playsinline preload="metadata" poster="media/pixelytics-cod-filter-en-poster.jpg" aria-label="COD &amp; Fake-Order Filter demo video"><source src="media/pixelytics-cod-filter-en.mp4" type="video/mp4"></video></div>
         <h3>COD &amp; Fake-Order Filter</h3>
         <p>Auto-confirms COD orders on WhatsApp synced with TCS, PostEx, Leopards &amp; Trax.</p>
+        <div class="tags">
+          <a class="link" href="demo-cod.html" data-demo-jump="demo-cod.html">Try Live COD Demo →</a>
+        </div>
         <p class="card-meta">E-commerce · Cut RTO returns</p>
       </article>
       <article class="card rv">
         <div class="card-video"><video controls playsinline preload="metadata" poster="media/pixelytics-payment-recon-en-poster.jpg" aria-label="Payment Reconciliation demo video"><source src="media/pixelytics-payment-recon-en.mp4" type="video/mp4"></video></div>
         <h3>Payment Reconciliation</h3>
         <p>Matches Raast, JazzCash, Easypaisa &amp; bank screenshots straight to your ledger.</p>
+        <div class="tags">
+          <a class="link" href="demo-payments.html" data-demo-jump="demo-payments.html">Try Live Payment Demo →</a>
+        </div>
         <p class="card-meta">Retailers · Wholesalers · Academies</p>
       </article>
       <article class="card rv" style="--d:80ms">
         <div class="card-video"><video controls playsinline preload="metadata" poster="media/pixelytics-clinics-labs-en-poster.jpg" aria-label="Clinics, Labs &amp; Pharmacies demo video"><source src="media/pixelytics-clinics-labs-en.mp4" type="video/mp4"></video></div>
         <h3>Clinics, Labs &amp; Pharmacies</h3>
         <p>Automated booking, lab PDF report delivery on WhatsApp &amp; refill reminders.</p>
+        <div class="tags">
+          <a class="link" href="demo-whatsapp.html#lab" data-demo-jump="demo-whatsapp.html#lab">Try Clinic &amp; Lab Bot →</a>
+        </div>
         <p class="card-meta">Diagnostic labs · Medical centers</p>
       </article>
       <article class="card rv" style="--d:160ms">
         <div class="card-video"><video controls playsinline preload="metadata" poster="media/pixelytics-schools-hr-en-poster.jpg" aria-label="Schools, Real Estate &amp; HR demo video"><source src="media/pixelytics-schools-hr-en.mp4" type="video/mp4"></video></div>
         <h3>Schools, Real Estate &amp; HR</h3>
         <p>Fee challans, Raast reminders, buyer qualification &amp; biometric attendance to payroll.</p>
+        <div class="tags">
+          <a class="link" href="demo-hr.html" data-demo-jump="demo-hr.html">HR &amp; Fee Demo</a>
+          <a class="link" href="demo-whatsapp.html#school" data-demo-jump="demo-whatsapp.html#school">School Bot</a>
+          <a class="link" href="demo-whatsapp.html#prop" data-demo-jump="demo-whatsapp.html#prop">Real Estate Bot</a>
+        </div>
         <p class="card-meta">Academies · Property · Factories</p>
       </article>
     </div>
@@ -160,30 +182,58 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="badge">Interactive Live Demos</span>
-      <h2 id="h-demos">Test our Smart QR &amp; Booking systems right here</h2>
-      <p>Tap any industry below to preview the live mobile experience — or open it full-screen to scan the Table/Station QR code.</p>
+      <h2 id="h-demos">Try our WhatsApp Bot, Automations &amp; Smart QR demos live</h2>
+      <p>Chat with our WhatsApp AI bot, run COD &amp; payment automations, or test Smart QR ordering right inside the phone — or open any demo full-screen.</p>
+    </div>
+    <div class="demo-tabs rv" id="demoTabs" role="tablist" aria-label="Demo categories">
+      <button class="demo-tab active" type="button" data-group="auto" role="tab" aria-selected="true">Automations &amp; WhatsApp Bot (6)</button>
+      <button class="demo-tab" type="button" data-group="qr" role="tab" aria-selected="false">Smart QR Menus &amp; Booking (4)</button>
     </div>
     <div class="demos-wrap rv">
       <div class="demo-cards" id="demoCards">
-        <button class="demo-card active" type="button" data-src="demo-menu.html">
+        <button class="demo-card active" type="button" data-group="auto" data-src="demo-whatsapp.html#store">
+          <div><strong>💬 WhatsApp AI Sales Bot</strong><span>Live chat in English, Urdu &amp; Roman Urdu — Store, Restaurant, Lab, School &amp; Real Estate + voice notes.</span></div>
+          <a class="demo-open" href="demo-whatsapp.html" target="_blank" rel="noopener">Open ↗</a>
+        </button>
+        <button class="demo-card" type="button" data-group="auto" data-src="demo-cod.html">
+          <div><strong>📦 COD &amp; Fake-Order Filter</strong><span>Risk-scores Shopify COD orders, confirms on WhatsApp &amp; auto-books TCS, PostEx, Leopards or Trax.</span></div>
+          <a class="demo-open" href="demo-cod.html" target="_blank" rel="noopener">Open ↗</a>
+        </button>
+        <button class="demo-card" type="button" data-group="auto" data-src="demo-payments.html">
+          <div><strong>💳 Payment Reconciliation</strong><span>Reads Raast, JazzCash, Easypaisa &amp; bank screenshots, matches invoices &amp; flags duplicates.</span></div>
+          <a class="demo-open" href="demo-payments.html" target="_blank" rel="noopener">Open ↗</a>
+        </button>
+        <button class="demo-card" type="button" data-group="auto" data-src="demo-dashboard.html">
+          <div><strong>📊 Owner Sales Dashboard</strong><span>Live multi-branch POS &amp; Shopify sales ticker, top items, alerts &amp; 10 PM WhatsApp EOD report.</span></div>
+          <a class="demo-open" href="demo-dashboard.html" target="_blank" rel="noopener">Open ↗</a>
+        </button>
+        <button class="demo-card" type="button" data-group="auto" data-src="demo-whatsapp.html#lab">
+          <div><strong>🧪 Clinic &amp; Lab WhatsApp Bot</strong><span>Test prices, home sample booking &amp; instant verified Lab Report PDF delivery on WhatsApp.</span></div>
+          <a class="demo-open" href="demo-whatsapp.html#lab" target="_blank" rel="noopener">Open ↗</a>
+        </button>
+        <button class="demo-card" type="button" data-group="auto" data-src="demo-hr.html">
+          <div><strong>🧑‍💼 HR Payroll &amp; School Fees</strong><span>Biometric attendance to payroll &amp; payslips, plus automated school fee reminders with Raast.</span></div>
+          <a class="demo-open" href="demo-hr.html" target="_blank" rel="noopener">Open ↗</a>
+        </button>
+        <button class="demo-card hidden" type="button" data-group="qr" data-src="demo-menu.html">
           <div><strong>🏨 Hotel &amp; Restaurant QR Menu</strong><span>Table #04 ordering, instant price updates &amp; kitchen WhatsApp sync.</span></div>
           <a class="demo-open" href="demo-menu.html" target="_blank" rel="noopener">Open ↗</a>
         </button>
-        <button class="demo-card" type="button" data-src="demo-salon.html">
+        <button class="demo-card hidden" type="button" data-group="qr" data-src="demo-salon.html">
           <div><strong>💈 Salon &amp; Grooming Booking</strong><span>Service packages, stylist &amp; time-slot booking via WhatsApp.</span></div>
           <a class="demo-open" href="demo-salon.html" target="_blank" rel="noopener">Open ↗</a>
         </button>
-        <button class="demo-card" type="button" data-src="demo-cafe.html">
+        <button class="demo-card hidden" type="button" data-group="qr" data-src="demo-cafe.html">
           <div><strong>☕ Cafe &amp; Coffee Shop QR</strong><span>Custom milk/sugar orders, shakes &amp; desserts straight to barista.</span></div>
           <a class="demo-open" href="demo-cafe.html" target="_blank" rel="noopener">Open ↗</a>
         </button>
-        <button class="demo-card" type="button" data-src="demo-gaming.html">
+        <button class="demo-card hidden" type="button" data-group="qr" data-src="demo-gaming.html">
           <div><strong>🎮 Gaming Zone &amp; Lounge</strong><span>PS5 / PC hourly booking, VR slots &amp; snack delivery to Station #09.</span></div>
           <a class="demo-open" href="demo-gaming.html" target="_blank" rel="noopener">Open ↗</a>
         </button>
       </div>
       <div class="phone-frame">
-        <iframe id="demoFrame" src="demo-menu.html" title="Pixelytics Live Interactive QR Demo" loading="lazy"></iframe>
+        <iframe id="demoFrame" src="demo-whatsapp.html#store" title="Pixelytics Live Interactive Automation &amp; QR Demo" loading="lazy"></iframe>
       </div>
     </div>
   </div>
@@ -489,7 +539,7 @@
 <footer>
   <div class="wrap foot">
     <a class="logo" href="#top" aria-label="Pixelytics home"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="66" y="6" width="24" height="24" rx="6" fill="#2DD4BF"/><rect x="36" y="36" width="24" height="24" rx="6" fill="#fff"/><rect x="66" y="36" width="24" height="24" rx="6" fill="#fff"/><rect x="6" y="66" width="24" height="24" rx="6" fill="#fff"/><rect x="36" y="66" width="24" height="24" rx="6" fill="#fff"/><rect x="66" y="66" width="24" height="24" rx="6" fill="#fff"/></svg><span>Pixel<b>ytics</b></span></a>
-    <nav aria-label="Footer"><a href="#websites">Websites</a><a href="#automations">Automations</a><a href="#seo-geo">SEO/AEO/GEO</a><a href="#apps">Apps</a><a href="#data">Data projects</a><a href="#packages">Prices</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#websites">Websites</a><a href="#automations">Automations</a><a href="#demos">Live Demos</a><a href="#seo-geo">SEO/AEO/GEO</a><a href="#apps">Apps</a><a href="#data">Data projects</a><a href="#packages">Prices</a><a href="#contact">Contact</a></nav>
     <p class="small">© 2026 Pixelytics · Lahore <span id="clock"></span></p>
   </div>
 </footer>
