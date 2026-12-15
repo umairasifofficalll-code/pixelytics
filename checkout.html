@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order your package | Pixelytics</title>
+<meta name="description" content="Choose a Pixelytics package and place your order online. Websites, automations, SEO/AEO/GEO and data dashboards.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+<nav class="topbar" aria-label="Main">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Pixelytics home"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="66" y="6" width="24" height="24" rx="6" fill="#2DD4BF"/><rect x="36" y="36" width="24" height="24" rx="6" fill="#fff"/><rect x="66" y="36" width="24" height="24" rx="6" fill="#fff"/><rect x="6" y="66" width="24" height="24" rx="6" fill="#fff"/><rect x="36" y="66" width="24" height="24" rx="6" fill="#fff"/><rect x="66" y="66" width="24" height="24" rx="6" fill="#fff"/></svg><span>Pixel<b>ytics</b></span></a>
+    <div class="links" style="display:flex">
+      <a class="nav-link" id="backLink" href="/#packages">&larr; Back to packages</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap co">
+  <h1 class="co-title">Order your package</h1>
+  <p class="lead co-sub">Fill in your details and place your order. We confirm the scope and payment with you before any work starts.</p>
+
+  <div class="co-grid">
+    <form id="orderForm" class="co-form" novalidate>
+      <fieldset>
+        <legend>1. Package</legend>
+        <label for="plan">Package</label>
+        <select id="plan" name="plan"></select>
+        <label for="region">Currency</label>
+        <select id="region" name="region">
+          <option value="intl">USD ($): international clients</option>
+          <option value="pk">PKR (Rs): clients in Pakistan</option>
+        </select>
+        <div class="addon-box" id="addonBox">
+          <p class="small"><b>Optional monthly add-ons</b></p>
+          <label class="check"><input type="checkbox" id="addSeo"> <span id="addSeoLabel"></span></label>
+          <label class="check"><input type="checkbox" id="addBot"> <span id="addBotLabel"></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Your details</legend>
+        <label for="name">Full name *</label>
+        <input id="name" name="name" type="text" autocomplete="name" required maxlength="80">
+        <label for="whatsapp">WhatsApp number (with country code) *</label>
+        <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required maxlength="25">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+        <label for="business">Business name</label>
+        <input id="business" name="business" type="text" autocomplete="organization" maxlength="100">
+        <label for="link">Current website or Instagram (if any)</label>
+        <input id="link" name="link" type="text" maxlength="150">
+        <label for="notes">What do you need?</label>
+        <textarea id="notes" name="notes" rows="4" maxlength="800" placeholder="A few lines about your business and what you want built."></textarea>
+      </fieldset>
+
+      <fieldset id="payBox">
+        <legend>3. Payment</legend>
+        <div id="payIntl">
+          <p class="notice"><b>Manual payment for now.</b> After you place the order we send you a secure payment link or invoice on WhatsApp or email. Work starts once payment is confirmed.</p>
+        </div>
+        <div id="payPk" hidden>
+          <label class="check"><input type="radio" name="pkpay" value="safepay" checked> <span><b>Card, wallet or Raast</b> (via Safepay)</span></label>
+          <label class="check"><input type="radio" name="pkpay" value="bank"> <span><b>Bank / Raast / JazzCash / Easypaisa transfer</b></span></label>
+          <div id="payPkSafepay" class="notice"></div>
+          <div id="payPkBank" class="notice" hidden></div>
+        </div>
+      </fieldset>
+
+      <p class="err" id="formErr" role="alert" hidden></p>
+      <button class="btn dark co-submit" type="submit" id="submitBtn">Place order on WhatsApp</button>
+      <p class="small co-fine">Your order opens as a WhatsApp message to Pixelytics, so you can check it before you send it. We only use your details to handle your order.</p>
+    </form>
+
+    <aside class="co-summary" aria-live="polite">
+      <h2>Order summary</h2>
+      <div class="sum-row"><span id="sumPlan"></span><b id="sumPlanPrice"></b></div>
+      <p class="small" id="sumNote"></p>
+      <div class="sum-row" id="sumSeoRow" hidden><span>Monthly SEO / AEO / GEO Growth</span><b id="sumSeoPrice"></b></div>
+      <div class="sum-row" id="sumBotRow" hidden><span>Automation &amp; Bot Hosting Care</span><b id="sumBotPrice"></b></div>
+      <hr>
+      <div class="sum-row total"><span>Due at order</span><b id="sumTotal"></b></div>
+      <p class="small" id="sumMonthly" hidden></p>
+      <p class="small mkt-note">Prices are up to 50% below typical agency rates.</p>
+    </aside>
+  </div>
+</main>
+
+<script src="payments-config.js"></script>
+<script src="checkout.js"></script>
+</body>
+</html>
