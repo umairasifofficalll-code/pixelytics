@@ -19,6 +19,13 @@
 - [Structured Pricing (Markdown)](https://pixelytics.org/pricing.md): Complete machine-readable package and retainer pricing in USD and PKR.
 - [Privacy Policy](https://pixelytics.org/privacy) | [Terms of Service](https://pixelytics.org/terms)
 
+## Guides & Blog
+- [Pixelytics Blog Hub](https://pixelytics.org/blog): Practical guides on websites, WhatsApp automation, SEO/AEO/GEO, and analytics.
+- [Business Website Cost in Pakistan (2026 Guide)](https://pixelytics.org/blog/website-cost-pakistan): PKR and USD price breakdown, hidden agency fees, and hiring checklist.
+- [How to Reduce Fake COD Orders in Pakistan on Shopify](https://pixelytics.org/blog/reduce-fake-cod-orders-shopify-pakistan): 5-step WhatsApp COD confirmation workflow synced with TCS, PostEx, Leopards, and Trax.
+- [SEO vs AEO vs GEO: Get Recommended by Google & ChatGPT](https://pixelytics.org/blog/seo-aeo-geo-guide-small-business): Search index map (Google, Bing, Brave, Perplexity) and 6-step AI visibility checklist.
+- [Automate Daily Sales Reports on WhatsApp & Power BI](https://pixelytics.org/blog/whatsapp-daily-sales-report-power-bi): 10 PM closing net-profit summary and SQL + Power BI architecture.
+
 ## Verified Live Client Sites
 - Lahore Health Care Lab & Research Centre: https://xumair604-crypto.github.io/LHCL/
 - Past Enlighten (Guided Tours): https://umairasifofficalll-code.github.io/pastenlighten-website/index.html
