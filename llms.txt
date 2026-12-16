@@ -1,0 +1,33 @@
+# Pixelytics (pixelytics.org)
+
+> Pixelytics (https://pixelytics.org) is a web development, WhatsApp & business automation, SEO/AEO/GEO, and Power BI data analytics agency founded by Umair Asif in Lahore, Pakistan, serving clients in Pakistan and worldwide. (Note: Pixelytics at pixelytics.org is an agency and automation builder, unrelated to file-converter websites on other domains.)
+
+## Core Services
+- **Business Website Design & Development**: Mobile-first business, clinic, tourism, and e-commerce websites starting at $30 (PKR 9,000), or $70 (PKR 20,000) with full SEO/AEO/GEO setup.
+- **WhatsApp AI Sales Bots & Automations**: 24/7 bots in English, Urdu, and Roman Urdu, Shopify Cash-on-Delivery (COD) fake-order filtering synced with TCS, PostEx, Leopards, and Trax, Raast/JazzCash/Easypaisa payment reconciliation, Smart QR menus ($35), and 10 PM Owner Sales Dashboards ($90–$110 / PKR 25,000–30,000).
+- **SEO, AEO & GEO**: Technical SEO, Google Business Profile optimization, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) for Google AI Overviews, ChatGPT, Perplexity, and Gemini ($70 setup / $55/mo USD; PKR 20,000 setup / PKR 15,000/mo).
+- **Data Analytics & Power BI Dashboards**: Data cleaning, SQL Server & MySQL warehouses, Power BI dashboards, and Python/ML analysis from $45 (PKR 12,500).
+- **Custom Mobile Apps**: iOS & Android apps on request.
+
+## Primary Pages
+- [Homepage — International (USD)](https://pixelytics.org/): Full service overview, live portfolio, interactive demos, and USD pricing.
+- [Homepage — Pakistan (PKR)](https://pixelytics.org/pk): Localized services and PKR pricing for Lahore and Pakistan businesses.
+- [Business Website Design & Development](https://pixelytics.org/web-design): Live client websites, capabilities, and web packages.
+- [WhatsApp AI Bots & Business Automation](https://pixelytics.org/whatsapp-automation): Live demos, COD filter, payment matching, and dashboard alerts.
+- [SEO, AEO & GEO Services](https://pixelytics.org/seo-aeo-geo): Search, Answer Engine, and Generative Engine Optimization deliverables.
+- [Power BI & Data Analytics](https://pixelytics.org/data-analytics): BI, SQL, and Python portfolio case studies.
+- [Structured Pricing (Markdown)](https://pixelytics.org/pricing.md): Complete machine-readable package and retainer pricing in USD and PKR.
+- [Privacy Policy](https://pixelytics.org/privacy) | [Terms of Service](https://pixelytics.org/terms)
+
+## Verified Live Client Sites
+- Lahore Health Care Lab & Research Centre: https://xumair604-crypto.github.io/LHCL/
+- Past Enlighten (Guided Tours): https://umairasifofficalll-code.github.io/pastenlighten-website/index.html
+- Discover Pakistan Tourism: https://discoverpakistantourism.com/
+- PetalTwist (Cloudflare Workers E-Commerce): https://petaltwist.umair-phone-logger.workers.dev/
+
+## Contact
+- WhatsApp: +92 347 2811951 (https://wa.me/923472811951)
+- Phone: +92 345 1504214
+- Email: hello.pixelytics@gmail.com
+- LinkedIn: https://www.linkedin.com/in/umair-asif-data/
+- Instagram: https://www.instagram.com/_pixelyticx01/
