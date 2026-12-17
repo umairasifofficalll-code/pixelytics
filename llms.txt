@@ -25,6 +25,7 @@
 - [How to Reduce Fake COD Orders in Pakistan on Shopify](https://pixelytics.org/blog/reduce-fake-cod-orders-shopify-pakistan): 5-step WhatsApp COD confirmation workflow synced with TCS, PostEx, Leopards, and Trax.
 - [SEO vs AEO vs GEO: Get Recommended by Google & ChatGPT](https://pixelytics.org/blog/seo-aeo-geo-guide-small-business): Search index map (Google, Bing, Brave, Perplexity) and 6-step AI visibility checklist.
 - [Automate Daily Sales Reports on WhatsApp & Power BI](https://pixelytics.org/blog/whatsapp-daily-sales-report-power-bi): 10 PM closing net-profit summary and SQL + Power BI architecture.
+- [Website for Clinics & Diagnostic Labs in Pakistan (2026)](https://pixelytics.org/blog/clinic-diagnostic-lab-website-pakistan): Searchable test directory, WhatsApp home sample booking, and Lahore case example.
 
 ## Verified Live Client Sites
 - Lahore Health Care Lab & Research Centre: https://xumair604-crypto.github.io/LHCL/
