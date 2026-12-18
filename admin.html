@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="checkout.css">
+<title>Admin | Pixelytics</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="admin.css">
+</head><body>
+<header class="ad-top"><b>Pixelytics admin</b><span id="who"></span>
+<nav class="ad-tabs" role="tablist"><button role="tab" data-t="bookings" aria-selected="true">Bookings</button><button role="tab" data-t="avail">Availability</button><button role="tab" data-t="prices">Prices</button></nav></header>
+<main class="ad-main">
+<div id="msg" class="err" hidden></div>
+<section id="t-bookings"><div class="ad-row"><select id="flt"><option value="">All</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select><a class="btn dark" href="/api/admin/bookings/export.csv">Export CSV</a></div>
+<div id="list"></div></section>
+<section id="t-avail" hidden><div class="ad-card"><h2>Weekly hours (Pakistan time)</h2><div id="dows" class="ad-row"></div>
+<div class="ad-row"><label>From <input type="time" id="aStart"></label><label>To <input type="time" id="aEnd"></label><label>Slot <select id="aLen"><option>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select> min</label></div>
+<div class="ad-row"><label>Bookable days ahead <input type="number" id="aAdv" min="1" max="90"></label><label>Minimum notice (hours) <input type="number" id="aNote" min="0" max="168"></label></div>
+<button class="btn dark" id="saveAv">Save availability</button></div>
+<div class="ad-card"><h2>Days off</h2><div class="ad-row"><input type="date" id="offDate"><input type="text" id="offWhy" placeholder="Reason (optional)"><button class="btn dark" id="addOff">Add day off</button></div><ul id="offs"></ul></div></section>
+<section id="t-prices" hidden><div class="ad-card"><h2>Package prices</h2><p class="small">Prices saved here are used by the order page. The pricing tables on the home pages are edited in the site code.</p><table id="ptab"><thead><tr><th>Package</th><th>USD</th><th>PKR</th></tr></thead><tbody></tbody></table><button class="btn dark" id="savePr">Save prices</button></div></section>
+</main><script src="admin.js"></script></body></html>

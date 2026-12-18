@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="checkout.css">
+<title>Book a free consultation call | Pixelytics</title>
+<meta name="description" content="Pick a time for a free consultation call with Pixelytics about your website, automation, SEO or data project.">
+<link rel="canonical" href="https://pixelytics.org/book">
+<link rel="stylesheet" href="book.css">
+</head><body>
+<nav class="topbar" aria-label="Main">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Pixelytics home"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="66" y="6" width="24" height="24" rx="6" fill="#2DD4BF"/><rect x="36" y="36" width="24" height="24" rx="6" fill="#fff"/><rect x="66" y="36" width="24" height="24" rx="6" fill="#fff"/><rect x="6" y="66" width="24" height="24" rx="6" fill="#fff"/><rect x="36" y="66" width="24" height="24" rx="6" fill="#fff"/><rect x="66" y="66" width="24" height="24" rx="6" fill="#fff"/></svg><span>Pixel<b>ytics</b></span></a>
+    <div class="links" style="display:flex">
+      <a class="nav-link" href="/">&larr; Back to home</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap co">
+  <h1 class="co-title">Book a free consultation call</h1>
+  <p class="co-sub">Pick a day and time, tell us a little about your business, and we will confirm your call on WhatsApp.</p>
+  <div class="co-grid">
+    <form class="co-form" id="bk" novalidate>
+      <fieldset><legend>1. Pick a time</legend>
+        <p class="small" id="tzNote">Loading times&hellip;</p>
+        <div id="days" class="days" role="listbox" aria-label="Available days"></div>
+        <div id="times" class="times" role="listbox" aria-label="Available times"></div>
+      </fieldset>
+      <fieldset><legend>2. Your details</legend>
+        <label for="name">Full name</label><input type="text" id="name" autocomplete="name" required>
+        <label for="whatsapp">WhatsApp number</label><input type="tel" id="whatsapp" autocomplete="tel" placeholder="+92 300 1234567" required>
+        <label for="email">Email</label><input type="email" id="email" autocomplete="email" required>
+        <label for="business">Business name (optional)</label><input type="text" id="business">
+        <label for="topic">What do you need help with?</label>
+        <select id="topic"><option>Website</option><option>Website + SEO / AEO / GEO</option><option>WhatsApp / COD automation</option><option>Sales dashboard</option><option>Data &amp; Power BI report</option><option>Not sure yet</option></select>
+        <label for="notes">Anything else we should know? (optional)</label><textarea id="notes" rows="3"></textarea>
+        <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      </fieldset>
+      <div id="err" class="err" role="alert" hidden></div>
+      <button class="btn dark co-submit" id="go" type="submit" disabled>Confirm booking</button>
+      <p class="small co-fine">Free, no obligation. Times are set in Pakistan time (PKT) and shown in your local time too.</p>
+    </form>
+    <aside class="co-summary" id="done" hidden>
+      <h2>Booking received</h2>
+      <p id="doneMsg"></p>
+      <p class="small">Reference: <b id="doneRef"></b></p>
+      <a class="btn dark pay-btn" id="doneWa" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </aside>
+    <aside class="co-summary" id="sum"><h2>Your call</h2><div class="sum-row"><span>When</span><b id="sumWhen">Not chosen</b></div><p class="small">We reply on WhatsApp to confirm.</p></aside>
+  </div>
+</main>
+<script src="book.js"></script>
+</body></html>

@@ -127,4 +127,9 @@
   });
 
   render();
+  fetch('/api/prices').then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||!j.prices)return;
+    j.prices.forEach(function(p){if(PLANS[p.plan]&&p.usd>=0&&p.pkr>=0){PLANS[p.plan].usd=p.usd;PLANS[p.plan].pkr=p.pkr}});
+    render();
+  }).catch(function(){});
 })();
