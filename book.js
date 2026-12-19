@@ -16,7 +16,7 @@
     (state.slots[state.date]||[]).forEach(function(t){
       var b=document.createElement('button');b.type='button';b.setAttribute('role','option');
       b.setAttribute('aria-selected',String(t===state.time));
-      b.textContent=pktLabel(t)+' PKT';
+      b.textContent=pktLabel(t);
       var l=pkt(state.date,t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
       b.title='Your local time: '+l;
       b.onclick=function(){state.time=t;renderTimes();refresh()};

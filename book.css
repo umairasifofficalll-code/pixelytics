@@ -6,3 +6,9 @@
 .days button[aria-selected=true],.times button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 .days button[aria-selected=true] small{color:#fff}
 .days button:focus-visible,.times button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.co-form,.co-grid>*{min-width:0}
+.co-form fieldset{min-width:0;max-width:100%}
+.days{max-width:100%;-webkit-overflow-scrolling:touch}
+.days button{flex:0 0 auto}
+.times button{white-space:normal;padding:10px 6px;text-align:center;font-size:15px}
+html,body{overflow-x:hidden}
