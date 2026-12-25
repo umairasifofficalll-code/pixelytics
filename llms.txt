@@ -27,6 +27,7 @@
 - [Automate Daily Sales Reports on WhatsApp & Power BI](https://pixelytics.org/blog/whatsapp-daily-sales-report-power-bi): 10 PM closing net-profit summary and SQL + Power BI architecture.
 - [Website for Clinics & Diagnostic Labs in Pakistan (2026)](https://pixelytics.org/blog/clinic-diagnostic-lab-website-pakistan): Searchable test directory, WhatsApp home sample booking, and Lahore case example.
 - [Static Sites vs WordPress for Small Businesses (2026)](https://pixelytics.org/blog/static-website-vs-wordpress-small-business): Speed, security, and 3-year USD/PKR cost comparison between Cloudflare Pages static builds and WordPress.
+- [Smart QR Menus for Restaurants, Cafes & Gaming Lounges (2026)](https://pixelytics.org/blog/smart-qr-menu-restaurants-cafes-pakistan): QR menu pricing ($35 / PKR 10,000 est.), WhatsApp table ordering, and live hotel, cafe, salon, and gaming demos.
 
 ## Verified Live Client Sites
 - Lahore Health Care Lab & Research Centre: https://xumair604-crypto.github.io/LHCL/
