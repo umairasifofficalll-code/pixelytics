@@ -16,6 +16,7 @@
 - [WhatsApp AI Bots & Business Automation](https://pixelytics.org/whatsapp-automation): Live demos, COD filter, payment matching, and dashboard alerts.
 - [SEO, AEO & GEO Services](https://pixelytics.org/seo-aeo-geo): Search, Answer Engine, and Generative Engine Optimization deliverables.
 - [Power BI & Data Analytics](https://pixelytics.org/data-analytics): BI, SQL, and Python portfolio case studies.
+- [About Pixelytics and Umair Asif](https://pixelytics.org/about): Who runs Pixelytics, how projects run, and work you can inspect.
 - [Structured Pricing (Markdown)](https://pixelytics.org/pricing.md): Complete machine-readable package and retainer pricing in USD and PKR.
 - [Privacy Policy](https://pixelytics.org/privacy) | [Terms of Service](https://pixelytics.org/terms)
 

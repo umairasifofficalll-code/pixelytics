@@ -1,6 +1,6 @@
 # Pricing — Pixelytics (pixelytics.org)
 
-Transparent below-market packages (up to 50% below typical agency rates). Scope and timeline are confirmed with the client before any work begins.
+Transparent below-market packages (below typical agency rates; comparisons shown per package). Scope and timeline are confirmed with the client before any work begins.
 
 Order online: https://pixelytics.org/checkout
 
