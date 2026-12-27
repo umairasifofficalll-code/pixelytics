@@ -31,7 +31,7 @@
 
 ## Verified Live Client Sites
 - Lahore Health Care Lab & Research Centre: https://xumair604-crypto.github.io/LHCL/
-- Past Enlighten (Guided Tours): https://umairasifofficalll-code.github.io/pastenlighten-website/index.html
+- Past Enlighten (Guided Tours): https://pastenlighten.com/
 - Discover Pakistan Tourism: https://discoverpakistantourism.com/
 - PetalTwist (Cloudflare Workers E-Commerce): https://petaltwist.umair-phone-logger.workers.dev/
 
