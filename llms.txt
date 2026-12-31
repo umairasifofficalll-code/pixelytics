@@ -28,6 +28,7 @@
 - [Automate Daily Sales Reports on WhatsApp & Power BI](https://pixelytics.org/blog/whatsapp-daily-sales-report-power-bi): 10 PM closing net-profit summary and SQL + Power BI architecture.
 - [Website for Clinics & Diagnostic Labs in Pakistan (2026)](https://pixelytics.org/blog/clinic-diagnostic-lab-website-pakistan): Searchable test directory, WhatsApp home sample booking, and Lahore case example.
 - [Static Sites vs WordPress for Small Businesses (2026)](https://pixelytics.org/blog/static-website-vs-wordpress-small-business): Speed, security, and 3-year USD/PKR cost comparison between Cloudflare Pages static builds and WordPress.
+- [WhatsApp COD Confirmation: Shopify App or Done-for-You? (2026)](https://pixelytics.org/blog/whatsapp-cod-confirmation-done-for-you-vs-shopify-apps): Listed app prices, year-one cost comparison with Pixelytics setup, and questions to ask any provider.
 - [Smart QR Menus for Restaurants, Cafes & Gaming Lounges (2026)](https://pixelytics.org/blog/smart-qr-menu-restaurants-cafes-pakistan): QR menu pricing ($35 / PKR 10,000 est.), WhatsApp table ordering, and live hotel, cafe, salon, and gaming demos.
 
 ## Verified Live Client Sites
