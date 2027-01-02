@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Pixelytics Live Demo — Enquiry to CRM to Dashboard</title>
+<meta name="description" content="Watch a customer enquiry answer itself. Pick a business type and see the WhatsApp AI assistant reply, qualify the lead, fill the CRM sheet and update the owner dashboard — in English or Roman Urdu.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1B3A;--navy-2:#12264A;--teal:#0F766E;--accent:#2DD4BF;--bg:#F6F8FB;--panel:#EAF0F7;--ink:#0B1B3A;--muted:#53627c;--soft:#C3CFE3;--line:#dfe7f2;--radius:16px;
+--display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'Public Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;line-height:1.1;letter-spacing:-.025em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--navy);color:#fff;padding:13px 0}
+.top .row{display:flex;align-items:center;gap:12px}
+.top svg{width:32px;height:32px;flex:none;border-radius:9px}
+.brand{font-family:var(--display);font-weight:800;font-size:19px;text-decoration:none;color:#fff;letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+.top .pill{margin-left:auto;text-decoration:none;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#06251f;white-space:nowrap}
+.switch{background:var(--navy-2);padding:8px 0}
+.switch .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.switch .row::-webkit-scrollbar{display:none}
+.switch a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:8px;color:var(--soft);border:1px solid rgba(255,255,255,.14)}
+.switch a.on{background:rgba(45,212,191,.16);color:var(--accent);border-color:var(--accent)}
+
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:30px 0 86px}
+.hero h1{font-size:clamp(28px,5.4vw,44px);max-width:16ch}
+.hero p.sub{color:var(--soft);margin-top:12px;max-width:54ch;font-size:clamp(15px,2.2vw,17px)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:24px;padding-bottom:4px}
+.tabs button{scroll-snap-align:start;flex:none;cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;padding:9px 14px;border-radius:999px;font:600 14px/1.3 var(--body);transition:background .15s,border-color .15s}
+.tabs button:hover{background:rgba(255,255,255,.13)}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#06251f}
+
+.stage{margin-top:-62px;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 30px rgba(11,27,58,.10)}
+.card h3{font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cardhead{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.demo-tag{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#92701a;background:#fdf3d4;border:1px solid #f3e2a8;padding:3px 7px;border-radius:6px}
+
+.phone{background:var(--navy);border-radius:26px;padding:10px;box-shadow:0 18px 40px rgba(11,27,58,.26)}
+.screen{background:#ECE7DF;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:520px}
+.chatbar{background:var(--teal);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex:none}
+.av{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.chatbar b{font-size:14px;display:block;font-weight:700}
+.chatbar small{font-size:11px;opacity:.85}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:8px 11px;border-radius:14px;font-size:14px;box-shadow:0 1px 1px rgba(0,0,0,.07);animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.m.them{background:#fff;border-top-left-radius:4px;align-self:flex-start}
+.m.bot{background:#D7F5E6;border-top-right-radius:4px;align-self:flex-end}
+.m .who{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.m.them .who{color:#8a93a3}
+.m .t{display:block;text-align:right;font-size:10px;color:#8a93a3;margin-top:3px}
+.file{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.07);border-radius:9px;padding:7px 9px;margin-top:5px;font-size:12.5px;font-weight:600}
+.file i{font-style:normal;font-size:15px}
+.typing{align-self:flex-end;background:#D7F5E6;border-radius:14px;padding:10px 13px;display:flex;gap:4px}
+.typing span{width:6px;height:6px;border-radius:50%;background:#6f9e8a;animation:bl 1.1s infinite}
+.typing span:nth-child(2){animation-delay:.18s}.typing span:nth-child(3){animation-delay:.36s}
+@keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.daymark{align-self:center;background:rgba(11,27,58,.08);color:#5d6b82;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+
+.col{display:grid;gap:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:9px 16px;border-bottom:1px solid #eef3f9;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{color:var(--muted);width:42%;font-size:13px}
+td.v{font-weight:600}
+.pend{color:#aab5c6;font-weight:500}
+.fill{animation:flash .9s ease-out}
+@keyframes flash{from{background:#d8fbf1}to{background:transparent}}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e6f7f0;color:#0b6b4f}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#fff;padding:14px 16px}
+.kpi b{display:block;font-family:var(--display);font-size:24px;letter-spacing:-.02em;color:var(--navy)}
+.kpi span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+.chart{padding:16px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:92px}
+.bars div{flex:1;background:linear-gradient(180deg,var(--accent),var(--teal));border-radius:5px 5px 2px 2px;transition:height .5s ease}
+.days{display:flex;gap:8px;margin-top:6px}
+.days span{flex:1;text-align:center;font-size:10.5px;color:var(--muted)}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 4px}
+.btn{cursor:pointer;font:700 14px/1.3 var(--body);border-radius:10px;padding:10px 16px;border:1px solid var(--navy);background:var(--navy);color:#fff;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn.ghost{background:#fff;color:var(--navy)}
+.lang{margin-left:auto;display:flex;border:1px solid var(--line);background:#fff;border-radius:10px;overflow:hidden}
+.lang button{cursor:pointer;font:600 13px/1.3 var(--body);border:0;background:transparent;padding:9px 13px;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media (max-width:560px){.lang{margin-left:0;width:100%}.lang button{flex:1}}
+
+.steps{padding:44px 0 10px}
+.steps h2,.svcs h2,.cta h2{font-size:clamp(22px,3.6vw,30px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:780px){.three{grid-template-columns:minmax(0,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step b{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{font-size:14.5px;color:var(--muted)}
+
+.svcs{padding:38px 0 46px}
+.svcs p.lead{color:var(--muted);margin-top:8px;max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:20px}
+.svc{background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:15px 16px}
+.svc h3{font-size:15.5px;margin-bottom:5px}
+.svc p{font-size:14px;color:var(--muted)}
+
+.cta{background:var(--navy);color:#fff;padding:40px 0}
+.cta p{color:var(--soft);margin-top:10px;max-width:56ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.acts a{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:11px;background:var(--accent);color:#06251f}
+.acts a.alt{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff}
+.meta{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;color:var(--soft);display:grid;gap:4px}
+.meta b{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap row">
+    <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#0B152C"/><rect x="14" y="26" width="18" height="18" rx="4" fill="#fff"/><rect x="40" y="26" width="18" height="18" rx="4" fill="#fff"/><rect x="66" y="26" width="18" height="18" rx="4" fill="#2DD4BF"/><rect x="14" y="52" width="18" height="18" rx="4" fill="#fff"/><rect x="40" y="52" width="18" height="18" rx="4" fill="#fff"/></svg>
+    <a class="brand" href="index.html">Pixel<span>ytics</span></a>
+    <a class="pill" href="index.html#contact">Get this for your business</a>
+  </div>
+</header>
+<nav class="switch" aria-label="Automation demos">
+  <div class="wrap row">
+    <a class="on" href="demo.html">Enquiry to dashboard</a>
+    <a href="demo-whatsapp.html">WhatsApp bot</a>
+    <a href="demo-cod.html">COD filter</a>
+    <a href="demo-payments.html">Payments</a>
+    <a href="demo-dashboard.html">Dashboard</a>
+    <a href="demo-hr.html">HR &amp; fees</a>
+    <a href="demo-menu.html">QR menus</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Watch an enquiry answer itself.</h1>
+    <p class="sub">Pick the business closest to yours and press play. The chat on the left is handled by the assistant; the lead sheet and the owner dashboard on the right fill in on their own — no one types anything.</p>
+    <div class="tabs" role="tablist" aria-label="Choose a scenario" id="tabs"></div>
+  </div>
+</section>
+
+<section class="stage">
+  <div class="wrap">
+    <div class="grid">
+      <div class="phone">
+        <div class="screen">
+          <div class="chatbar"><div class="av">WA</div><div><b id="bizname">Demo Business</b><small id="bizsub">WhatsApp Business · online</small></div></div>
+          <div class="msgs" id="msgs"></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <div class="cardhead"><h3 id="sheettitle">Lead sheet / CRM</h3><span class="demo-tag">Demo data</span></div>
+          <table><tbody id="sheet"></tbody></table>
+        </div>
+        <div class="card">
+          <div class="cardhead"><h3>Owner dashboard</h3><span class="demo-tag">Demo data</span></div>
+          <div class="kpis" id="kpis"></div>
+          <div class="chart">
+            <div class="bars" id="bars"></div>
+            <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="play">▶ Play demo</button>
+      <button class="btn ghost" id="skip">Skip to end</button>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="l-en" aria-pressed="true">English</button>
+        <button id="l-ur" aria-pressed="false">Roman Urdu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>What happened in those 40 seconds</h2>
+    <div class="three">
+      <div class="step"><b>Step 1</b><h3>Answered instantly</h3><p>Every enquiry is replied to in seconds, day or night, in English, Urdu or Roman Urdu — including voice notes.</p></div>
+      <div class="step"><b>Step 2</b><h3>Qualified and logged</h3><p>The assistant asks your qualifying questions, then writes the answers into your sheet or CRM. Nothing is retyped and nothing is lost.</p></div>
+      <div class="step"><b>Step 3</b><h3>Owner sees the numbers</h3><p>Enquiries, response time, qualified leads and confirmed orders land on one live dashboard, plus a WhatsApp summary at closing time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="svcs">
+  <div class="wrap">
+    <h2>The automations we build</h2>
+    <p class="lead">Each one runs on WhatsApp and writes into the sheets, dashboards or systems you already use.</p>
+    <div class="cards">
+      <div class="svc"><h3>Smart QR menu &amp; booking</h3><p>Customers scan, the menu or slot calendar opens, the order or booking reaches you — no waiter, no phone call. Cafes, salons, gaming zones, hotels.</p></div>
+      <div class="svc"><h3>WhatsApp AI sales bot</h3><p>Replies in English, Urdu and Roman Urdu, understands voice notes, answers product questions and logs every order.</p></div>
+      <div class="svc"><h3>COD &amp; fake-order filter</h3><p>Every cash-on-delivery order is confirmed on WhatsApp before it ships, synced with TCS, PostEx, Leopards and Trax.</p></div>
+      <div class="svc"><h3>Payment reconciliation</h3><p>Raast, JazzCash, Easypaisa and bank screenshots are read and matched to the ledger; anything that doesn't match is flagged.</p></div>
+      <div class="svc"><h3>Clinics, labs &amp; pharmacies</h3><p>Appointment booking, lab report PDFs delivered on WhatsApp, and refill reminders before the medicine runs out.</p></div>
+      <div class="svc"><h3>Schools, real estate &amp; HR</h3><p>Fee challans and payment reminders, buyer qualification by budget and area, biometric attendance feeding payroll.</p></div>
+      <div class="svc"><h3>Owner sales dashboard &amp; EOD bot</h3><p>A live dashboard plus a 10:00 PM WhatsApp summary: sales, expenses, courier fees, net profit, payment split, returns.</p></div>
+      <div class="svc"><h3>Websites, SEO, AEO &amp; GEO</h3><p>Fast mobile-first websites and apps, built to be found in Google and quoted by AI assistants.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="cta">
+  <div class="wrap">
+    <h2>Want this running on your own number?</h2>
+    <p>Send us a message and we'll set up a free pilot on one of your real enquiry flows, so you can judge it on your own customers before you pay anything.</p>
+    <div class="acts">
+      <a href="https://wa.me/923472811951">Message us on WhatsApp</a>
+      <a class="alt" href="index.html">Back to pixelytics.org</a>
+    </div>
+    <div class="meta">
+      <span><b>Pixelytics</b> — web design, automation and data dashboards, Lahore</span>
+      <span>WhatsApp <b>+92 347 2811951</b> · hello.pixelytics@gmail.com · pixelytics.org</span>
+      <span>Every name, number and figure on this page is demo data, used only to show how the system behaves.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const SC = {
+  ads: {
+    label: "Lead from a paid ad",
+    biz: "Your business",
+    sub: "WhatsApp Business · replies in seconds",
+    sheet: "Lead sheet / CRM",
+    fields: ["Name","City","Service","Budget","Start","Status"],
+    kpis: [["37","Enquiries today"],["100%","Answered under 1 min"],["14","Qualified leads"],["9 hrs","Staff time saved this week"]],
+    bars: [42,55,38,61,74,49,66],
+    script: [
+      {f:"them", en:"Hi, I saw your ad. Can you send details?", ur:"Hi, maine aap ka ad dekha. Details bhej dein?"},
+      {f:"bot",  en:"Assalam-o-Alaikum 👋 Thanks for getting in touch. I can help you right now — may I have your name?", ur:"Assalam-o-Alaikum 👋 Shukriya rabta karne ka. Main abhi help karta hoon — aap ka naam?"},
+      {f:"them", en:"Ahmed Raza", ur:"Ahmed Raza", set:["Name","Ahmed Raza"]},
+      {f:"bot",  en:"Thank you Ahmed. Which city are you in?", ur:"Shukriya Ahmed. Aap kis sheher se hain?"},
+      {f:"them", en:"Lahore", ur:"Lahore", set:["City","Lahore"]},
+      {f:"bot",  en:"Noted. What do you need help with — a website, ads management, or automation?", ur:"Theek hai. Aap ko kis cheez ki zarurat hai — website, ads management, ya automation?"},
+      {f:"them", en:"Website + lead follow-up", ur:"Website + lead follow-up", set:["Service","Website + lead follow-up"]},
+      {f:"bot",  en:"Got it. What budget range are you working with?", ur:"Samajh gaya. Aap ka budget range kya hai?"},
+      {f:"them", en:"PKR 50,000 – 100,000", ur:"PKR 50,000 – 100,000", set:["Budget","PKR 50,000 – 100,000"]},
+      {f:"bot",  en:"And when would you like to start?", ur:"Aur aap kab shuru karna chahenge?"},
+      {f:"them", en:"This month", ur:"Is month", set:["Start","This month"]},
+      {f:"bot",  en:"Perfect — you're a strong fit. I've put you down for a 15-minute call today at 4:00 PM and passed your details to the team. You'll get a reminder an hour before. ✅", ur:"Zabardast — aap bilkul fit hain. Aaj 4:00 PM par 15 minute ki call set kar di hai aur aap ki details team ko bhej di hain. Ek ghanta pehle reminder aa jayega. ✅", set:["Status","Qualified · call booked","pill"]}
+    ]
+  },
+  uni: {
+    label: "University admissions",
+    biz: "Admissions office",
+    sub: "WhatsApp Business · 24/7",
+    sheet: "Admissions enquiry sheet",
+    fields: ["Applicant","Programme","Marks","Eligibility","Next step","Status"],
+    kpis: [["212","Enquiries today"],["100%","Answered under 1 min"],["46","Campus visits booked"],["3","Staff freed from the phone"]],
+    bars: [120,168,143,196,212,88,54],
+    script: [
+      {f:"them", en:"Salam, are admissions open for BS Computer Science?", ur:"Salam, BS Computer Science ke admissions open hain?"},
+      {f:"bot",  en:"Wa alaikum assalam 👋 Yes, applications for the next intake are open. May I have your name?", ur:"Wa alaikum assalam 👋 Ji haan, agle intake ki applications open hain. Aap ka naam?"},
+      {f:"them", en:"Hira Shahid", ur:"Hira Shahid", set:["Applicant","Hira Shahid"]},
+      {f:"bot",  en:"Thank you Hira. Here is the prospectus with the programme structure, fee schedule and deadlines.", ur:"Shukriya Hira. Yeh prospectus hai — programme structure, fee schedule aur deadlines sab mein hain.", file:"Prospectus.pdf", set:["Programme","BS Computer Science"]},
+      {f:"bot",  en:"Would you like me to check whether you meet the merit requirement?", ur:"Kya main check karun ke aap merit requirement puri karti hain?"},
+      {f:"them", en:"Yes please", ur:"Ji haan"},
+      {f:"bot",  en:"What were your FSc / A-Level marks, in percent?", ur:"Aap ke FSc / A-Level marks kitne percent thay?"},
+      {f:"them", en:"78%", ur:"78%", set:["Marks","78%"]},
+      {f:"bot",  en:"That clears the minimum merit for BS Computer Science. Shall I book you a campus visit or a call with an admissions officer?", ur:"Yeh BS Computer Science ki minimum merit se zyada hai. Campus visit book karun ya admissions officer se call?", set:["Eligibility","Meets minimum merit"]},
+      {f:"them", en:"Campus visit on Saturday", ur:"Saturday ko campus visit", set:["Next step","Campus visit · Sat 11:00 AM"]},
+      {f:"bot",  en:"Booked: Saturday 11:00 AM at the admissions office. It's on the sheet for the team, and you'll get a reminder the evening before. ✅", ur:"Book ho gaya: Saturday 11:00 AM, admissions office. Team ki sheet mein aa gaya hai, aur ek raat pehle reminder mil jayega. ✅", set:["Status","Visit confirmed","pill"]}
+    ]
+  },
+  clinic: {
+    label: "Clinic, lab or pharmacy",
+    biz: "Reception",
+    sub: "WhatsApp Business · bookings &amp; reports",
+    sheet: "Appointment sheet",
+    fields: ["Patient","Test","Slot","Payment","Report","Status"],
+    kpis: [["84","Bookings today"],["100%","Answered under 1 min"],["61","Reports sent on WhatsApp"],["0","Missed calls"]],
+    bars: [58,71,66,80,84,47,29],
+    script: [
+      {f:"them", en:"Can I get a blood test appointment tomorrow?", ur:"Kal blood test ka appointment mil sakta hai?"},
+      {f:"bot",  en:"Assalam-o-Alaikum 👋 Of course. Which test, and do you prefer morning or evening?", ur:"Assalam-o-Alaikum 👋 Zaroor. Kaun sa test, aur subah ya shaam?"},
+      {f:"them", en:"CBC, morning", ur:"CBC, subah", set:["Test","CBC"]},
+      {f:"bot",  en:"Tomorrow morning I have 9:00, 9:30 and 10:15 free.", ur:"Kal subah 9:00, 9:30 aur 10:15 khali hain."},
+      {f:"them", en:"9:30", ur:"9:30", set:["Slot","Tomorrow 9:30 AM"]},
+      {f:"bot",  en:"And the patient's name and age?", ur:"Patient ka naam aur umar?"},
+      {f:"them", en:"Sana Malik, 29", ur:"Sana Malik, 29", set:["Patient","Sana Malik, 29"]},
+      {f:"bot",  en:"Booked — CBC, tomorrow 9:30 AM. No fasting needed. Pay at the counter or send a Raast / JazzCash screenshot here and I'll mark it paid. ✅", ur:"Book ho gaya — CBC, kal 9:30 AM. Fasting ki zarurat nahi. Counter par pay karein ya Raast / JazzCash screenshot yahan bhej dein, main paid mark kar dunga. ✅", set:["Status","Booked","pill"]},
+      {f:"them", en:"[payment screenshot]", ur:"[payment screenshot]", set:["Payment","Matched to ledger"]},
+      {f:"day",  en:"Next day, 6:10 PM", ur:"Agle din, 6:10 PM"},
+      {f:"bot",  en:"Your CBC report is ready. Thank you for visiting.", ur:"Aap ki CBC report tayyar hai. Shukriya.", file:"CBC-Report.pdf", set:["Report","Delivered on WhatsApp"]}
+    ]
+  },
+  cod: {
+    label: "Online store (COD)",
+    biz: "Orders",
+    sub: "WhatsApp Business · order confirmation",
+    sheet: "Order sheet",
+    fields: ["Order","Amount","Confirmed","Address","Courier","Status"],
+    kpis: [["128","COD orders today"],["112","Confirmed on WhatsApp"],["16","Unconfirmed · held back"],["PKR 0","Wasted return freight"]],
+    bars: [96,104,88,121,128,73,52],
+    script: [
+      {f:"bot",  en:"Assalam-o-Alaikum 👋 We've received your order #1042 — 2 items, cash on delivery, PKR 4,850. Please confirm so we can ship it.", ur:"Assalam-o-Alaikum 👋 Aap ka order #1042 mil gaya hai — 2 items, cash on delivery, PKR 4,850. Confirm kar dein taake ship kar sakein.", set:["Order","#1042 · 2 items"]},
+      {f:"them", en:"Confirm", ur:"Confirm", set:["Amount","PKR 4,850 (COD)"]},
+      {f:"bot",  en:"Thank you. Please check the delivery address: House 12, Block C, Johar Town, Lahore.", ur:"Shukriya. Delivery address check kar lein: House 12, Block C, Johar Town, Lahore.", set:["Confirmed","Yes · 11:04 AM","pill"]},
+      {f:"them", en:"Correct", ur:"Theek hai", set:["Address","Johar Town, Lahore"]},
+      {f:"bot",  en:"Booking it with the courier now…", ur:"Courier ke saath booking kar raha hoon…"},
+      {f:"bot",  en:"Booked with TCS. Tracking number DEMO-778412, delivery expected in 2–3 days. I'll send you the tracking updates here. ✅", ur:"TCS ke saath book ho gaya. Tracking number DEMO-778412, 2–3 din mein delivery. Tracking updates yahan bhejta rahunga. ✅", set:["Courier","TCS · DEMO-778412"]},
+      {f:"bot",  en:"Meanwhile 16 orders from today had no reply after two reminders. Those are held back instead of shipped, so you don't pay return freight on them.", ur:"Is dauran aaj ke 16 orders ka do reminders ke baad bhi jawab nahi aaya. Woh ship nahi hue, rok liye gaye hain, taake return freight ka kharcha na ho.", set:["Status","Shipped · 16 held back","pill"]}
+    ]
+  }
+};
+
+let cur = "ads", lang = "en", timers = [], step = 0, running = false;
+const $ = id => document.getElementById(id);
+const msgs = $("msgs"), sheet = $("sheet");
+
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+function buildTabs(){
+  $("tabs").innerHTML = "";
+  Object.keys(SC).forEach(k => {
+    const b = document.createElement("button");
+    b.type = "button"; b.role = "tab"; b.textContent = SC[k].label;
+    b.setAttribute("aria-selected", k === cur ? "true" : "false");
+    b.onclick = () => { cur = k; buildTabs(); reset(); play(); };
+    $("tabs").appendChild(b);
+  });
+}
+
+function buildSheet(){
+  const s = SC[cur];
+  $("sheettitle").textContent = s.sheet;
+  $("bizname").textContent = s.biz;
+  $("bizsub").innerHTML = s.sub;
+  sheet.innerHTML = "";
+  s.fields.forEach(f => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = '<td class="k">' + f + '</td><td class="v pend" data-f="' + f + '">waiting…</td>';
+    sheet.appendChild(tr);
+  });
+  $("kpis").innerHTML = s.kpis.map(k => '<div class="kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>').join("");
+  $("bars").innerHTML = s.bars.map(() => '<div style="height:0"></div>').join("");
+  const max = Math.max.apply(null, s.bars);
+  setTimeout(() => {
+    [].forEach.call($("bars").children, (d, i) => { d.style.height = Math.round(s.bars[i] / max * 100) + "%"; });
+  }, 60);
+}
+
+function setField(name, val, pill){
+  const td = sheet.querySelector('[data-f="' + name + '"]');
+  if(!td) return;
+  td.classList.remove("pend");
+  td.innerHTML = pill ? '<span class="pill">' + val + '</span>' : val;
+  td.classList.remove("fill"); void td.offsetWidth; td.classList.add("fill");
+}
+
+function clock(i){
+  const base = 11 * 60 + 4 + i;
+  const h = Math.floor(base / 60), m = base % 60;
+  return (h > 12 ? h - 12 : h) + ":" + String(m).padStart(2, "0") + (h >= 12 ? " PM" : " AM");
+}
+
+function render(m, i){
+  if(m.f === "day"){
+    const d = document.createElement("div");
+    d.className = "daymark"; d.textContent = m[lang];
+    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return;
+  }
+  const el = document.createElement("div");
+  el.className = "m " + (m.f === "bot" ? "bot" : "them");
+  el.innerHTML = '<span class="who">' + (m.f === "bot" ? "Assistant" : "Customer") + '</span>' +
+    m[lang] +
+    (m.file ? '<span class="file"><i>📄</i>' + m.file + '</span>' : '') +
+    '<span class="t">' + clock(i) + '</span>';
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+  if(m.set) setField(m.set[0], m.set[1], m.set[2]);
+}
+
+function typing(){
+  const t = document.createElement("div");
+  t.className = "typing"; t.id = "typing";
+  t.innerHTML = "<span></span><span></span><span></span>";
+  msgs.appendChild(t); msgs.scrollTop = msgs.scrollHeight;
+}
+function untyping(){ const t = $("typing"); if(t) t.remove(); }
+
+function reset(){
+  clearTimers(); running = false; step = 0;
+  msgs.innerHTML = ""; buildSheet();
+  $("play").textContent = "▶ Play demo";
+}
+
+function play(){
+  if(running) return;
+  if(step >= SC[cur].script.length) { reset(); }
+  running = true;
+  $("play").textContent = "Playing…";
+  const s = SC[cur].script;
+  let t = 300;
+  for(let i = step; i < s.length; i++){
+    const m = s[i];
+    const think = m.f === "bot" ? 900 : 700;
+    if(m.f === "bot"){
+      timers.push(setTimeout(typing, t));
+      t += think;
+      timers.push(setTimeout(() => { untyping(); render(m, i); }, t));
+    } else {
+      t += think;
+      timers.push(setTimeout(() => render(m, i), t));
+    }
+    t += 700;
+  }
+  timers.push(setTimeout(() => { running = false; step = s.length; $("play").textContent = "↻ Replay"; }, t));
+}
+
+function skip(){
+  clearTimers(); untyping(); running = false;
+  msgs.innerHTML = ""; buildSheet();
+  SC[cur].script.forEach((m, i) => render(m, i));
+  step = SC[cur].script.length;
+  $("play").textContent = "↻ Replay";
+}
+
+function setLang(l){
+  lang = l;
+  $("l-en").setAttribute("aria-pressed", l === "en");
+  $("l-ur").setAttribute("aria-pressed", l === "ur");
+  if(step >= SC[cur].script.length && !running) skip();
+  else { reset(); play(); }
+}
+
+$("play").onclick = () => { if(step >= SC[cur].script.length) reset(); play(); };
+$("skip").onclick = skip;
+$("l-en").onclick = () => setLang("en");
+$("l-ur").onclick = () => setLang("ur");
+
+buildTabs(); reset();
+let started = false;
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting && !started){ started = true; play(); } });
+}, {threshold: .35});
+io.observe(document.querySelector(".phone"));
+</script>
+</body>
+</html>
